@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — Ashes of the Archipelago</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L26 18 L20 30 L12 30 L6 18 Z' fill='%23ff7a2f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <div id="vignette"></div>
+
+  <!-- ======= top bar ======= -->
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <div id="brand-title">EMBERFALL <span>TACTICS</span></div>
+        <div id="brand-sub">Ashes of the Archipelago</div>
+      </div>
+    </div>
+    <div id="mission-head">
+      <div id="mission-name">Campaign</div>
+      <div id="objective-line">Choose a mission to begin.</div>
+    </div>
+    <div id="round-box">
+      <div id="round-label">ROUND</div>
+      <div id="round-value">–</div>
+      <div id="par-label">par –</div>
+    </div>
+    <nav id="top-buttons">
+      <button id="btn-help" class="tbtn" title="Help (H)">? Help</button>
+      <button id="btn-mute" class="tbtn" title="Mute (M)">Sound On</button>
+      <button id="btn-pause" class="tbtn" title="Pause (Esc)">Pause</button>
+      <button id="btn-restart" class="tbtn" title="Restart mission (R)">Restart</button>
+      <button id="btn-menu" class="tbtn" title="Campaign menu">Campaign</button>
+    </nav>
+  </header>
+
+  <!-- ======= initiative ribbon ======= -->
+  <section id="ribbon-wrap" aria-label="Initiative order">
+    <div id="ribbon-label">INITIATIVE</div>
+    <div id="ribbon"></div>
+    <div id="turn-banner"></div>
+  </section>
+
+  <!-- ======= main row ======= -->
+  <main id="main-row">
+    <section id="board-wrap">
+      <canvas id="board" width="868" height="620"></canvas>
+      <div id="board-frame"></div>
+      <div id="banner" class="hidden">
+        <div id="banner-kicker">MISSION I</div>
+        <div id="banner-title">The Ashen Shore</div>
+        <div id="banner-text"></div>
+        <button id="banner-btn">Begin the battle</button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <section id="unit-card" class="card">
+        <canvas id="portrait" width="84" height="84"></canvas>
+        <div id="unit-info">
+          <div id="unit-name">No unit selected</div>
+          <div id="unit-class">—</div>
+          <div id="hp-row">
+            <div id="hp-bar"><div id="hp-fill"></div><div id="shield-fill"></div></div>
+            <div id="hp-text">–/–</div>
+          </div>
+          <div id="unit-stats"></div>
+          <div id="unit-status"></div>
+        </div>
+        <div id="ap-box">
+          <div id="ap-label">AP</div>
+          <div id="ap-pips"><span></span><span></span></div>
+        </div>
+      </section>
+
+      <section id="forecast" class="card hidden">
+        <div id="forecast-title">Damage forecast</div>
+        <div id="forecast-body"></div>
+      </section>
+
+      <section id="actions" class="card">
+        <div class="card-title">Actions <span id="actions-hint"></span></div>
+        <div id="ability-row"></div>
+        <div id="action-row">
+          <button id="btn-undo" class="abtn small">Undo move <kbd>U</kbd></button>
+          <button id="btn-wait" class="abtn small">Wait <kbd>Q</kbd></button>
+          <button id="btn-end" class="abtn end">End turn <kbd>Space</kbd></button>
+        </div>
+      </section>
+
+      <section id="terrain-card" class="card">
+        <div class="card-title">Terrain</div>
+        <div id="terrain-body">Hover a tile to inspect the ground.</div>
+        <div id="legend">
+          <span><i class="sw mesa"></i>Mesa</span>
+          <span><i class="sw obs"></i>Obsidian</span>
+          <span><i class="sw lava"></i>Lava</span>
+          <span><i class="sw vent"></i>Vent</span>
+          <span><i class="sw pool"></i>Pool</span>
+          <span><i class="sw shrine"></i>Shrine</span>
+        </div>
+      </section>
+
+      <section id="log-card" class="card">
+        <div class="card-title">Combat log</div>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="hintbar">
+    <div id="hint-text">Welcome, Commander.</div>
+    <div id="hint-keys">Click move / attack · 1–2 abilities · Tab cycle · WASD cursor · Enter confirm · Space end · H help · M mute</div>
+  </footer>
+
+  <!-- ======= campaign menu ======= -->
+  <section id="menu" class="overlay">
+    <div id="menu-inner">
+      <div id="menu-kicker">A TURN-BASED TACTICS CAMPAIGN</div>
+      <h1 id="menu-title">EMBERFALL</h1>
+      <div id="menu-subtitle">T A C T I C S</div>
+      <p id="menu-flavour">
+        The archipelago burns at dusk. Six heroes, three islands, one magma
+        colossus waking beneath the shrine. Outthink the ash — every tile,
+        every flank, every point of action counts.
+      </p>
+      <div id="difficulty-row" role="group" aria-label="Difficulty">
+        <span>Difficulty</span>
+        <button class="diff-btn" data-diff="story">Story</button>
+        <button class="diff-btn selected" data-diff="normal">Normal</button>
+        <button class="diff-btn" data-diff="brutal">Brutal</button>
+      </div>
+      <div id="mission-cards"></div>
+      <div id="menu-footer">
+        <span id="campaign-progress"></span>
+        <button id="menu-help" class="tbtn">How to play</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= help / pause / result overlays ======= -->
+  <section id="help" class="overlay hidden">
+    <div class="sheet">
+      <h2>How to play</h2>
+      <div class="help-cols">
+        <div>
+          <h3>The battle</h3>
+          <p>Units act in <b>speed order</b> — watch the initiative ribbon. Each unit has
+          <b>2 action points</b>: move, attack, use an ability, or wait, in any order.
+          You may <b>undo a move</b> before attacking.</p>
+          <p>Hover an enemy for a full <b>damage forecast</b>: hit chance breakdown,
+          damage range, kill marker and counter-attack warning.</p>
+          <h3>Positioning</h3>
+          <p><b>Flanking</b> (+15% hit) when an ally stands beside your target.
+          <b>Obsidian spires</b> grant cover (−25% vs ranged) and can be shattered.
+          <b>Mesas</b> give high ground (+10% hit, +2 damage). <b>Ember vents</b> add
+          +2 damage but scorch you; <b>tide pools</b> heal and douse burning.</p>
+        </div>
+        <div>
+          <h3>Statuses</h3>
+          <p>Burn and poison tick each round. Freeze steals an action point.
+          Slow halves movement. Shields absorb damage. Overwatch fires on the
+          first enemy who moves in range. Blessings sharpen aim.</p>
+          <h3>Controls</h3>
+          <p>Mouse: click a highlighted tile to move, an enemy to attack.<br>
+          <kbd>1</kbd>/<kbd>2</kbd> abilities · <kbd>Tab</kbd> cycle heroes ·
+          <kbd>WASD</kbd>/<kbd>←↑↓→</kbd> cursor · <kbd>Enter</kbd> confirm ·
+          <kbd>Space</kbd> end turn · <kbd>U</kbd> undo · <kbd>R</kbd> restart ·
+          <kbd>H</kbd> help · <kbd>M</kbd> mute · <kbd>Esc</kbd> pause / cancel.</p>
+          <h3>Victory</h3>
+          <p>Complete each objective fast and keep heroes standing to earn an
+          <b>S rank</b>. Beware the Colossus: its slam is telegraphed a round ahead —
+          move out of the marked tiles.</p>
+        </div>
+      </div>
+      <button class="sheet-btn" id="help-close">Back to battle</button>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay hidden">
+    <div class="sheet narrow">
+      <h2>Paused</h2>
+      <p>The embers hold their breath.</p>
+      <button class="sheet-btn" id="pause-resume">Resume</button>
+      <button class="sheet-btn ghost" id="pause-restart">Restart mission</button>
+      <button class="sheet-btn ghost" id="pause-menu">Campaign menu</button>
+    </div>
+  </section>
+
+  <section id="result" class="overlay hidden">
+    <div class="sheet narrow">
+      <div id="result-kicker">MISSION COMPLETE</div>
+      <div id="result-rank">S</div>
+      <h2 id="result-title">Victory</h2>
+      <p id="result-text"></p>
+      <div id="result-stats"></div>
+      <button class="sheet-btn" id="result-next">Next mission</button>
+      <button class="sheet-btn ghost" id="result-retry">Replay mission</button>
+      <button class="sheet-btn ghost" id="result-menu">Campaign menu</button>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
