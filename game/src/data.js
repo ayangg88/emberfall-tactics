@@ -159,7 +159,7 @@ export const TYPES = {
   cultist: {
     name: 'Ash Cultist', weapon: 'staff', glyph: 'c',
     hp: 20, move: 4, range: 4, dmg: [5, 8], hit: 78, speed: 7, armour: 0,
-    cloak: '#8e2a3c', trim: '#e5484d', skin: '#c9a184', abilities: ['culthex'],
+    cloak: '#be123c', trim: '#fda4af', skin: '#c9a184', abilities: ['culthex'],
     blurb: 'Prays to the thing under the mountain.',
   },
   spitter: {
@@ -171,13 +171,13 @@ export const TYPES = {
   brute: {
     name: 'Basalt Brute', weapon: 'sword', glyph: 'b',
     hp: 40, move: 3, range: 1, dmg: [8, 12], hit: 76, speed: 4, armour: 2,
-    cloak: '#6e5844', trim: '#ff7a2f', skin: '#8a7a68', abilities: ['bruteCleave'],
+    cloak: '#b45309', trim: '#ffd166', skin: '#a89880', abilities: ['bruteCleave'],
     blurb: 'Mostly rock. Entirely grumpy.',
   },
   wraith: {
     name: 'Ember Wraith', weapon: 'spear', glyph: 'w',
     hp: 22, move: 6, range: 2, dmg: [6, 9], hit: 84, speed: 10, armour: 0,
-    cloak: '#44447a', trim: '#8fd8ff', skin: '#b8c4d8', abilities: ['wraithChill'],
+    cloak: '#6366f1', trim: '#c7d2fe', skin: '#c4d2e8', abilities: ['wraithChill'],
     blurb: 'A sailor the ash refused to bury.',
   },
   acolyte: {
@@ -189,7 +189,7 @@ export const TYPES = {
   colossus: {
     name: 'Magma Colossus', weapon: 'fists', glyph: 'Ω', boss: true,
     hp: 84, move: 3, range: 1, dmg: [9, 14], hit: 80, speed: 5, armour: 2,
-    cloak: '#3a2418', trim: '#ff5a1f', skin: '#6e4a30', abilities: ['bossSlam', 'bossSmash'],
+    cloak: '#7c2d12', trim: '#ffb020', skin: '#8a5c38', abilities: ['bossSlam', 'bossSmash'],
     blurb: 'The mountain, standing up.',
   },
 };
